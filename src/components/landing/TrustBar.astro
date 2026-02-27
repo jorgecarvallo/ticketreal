@@ -1,0 +1,21 @@
+---
+const trustItems = [
+  { icon: 'verified_user', label: 'Entradas Verificadas', color: 'text-primary' },
+  { icon: 'do_not_disturb_on', label: 'Anti-Reventa Abusiva', color: 'text-accent' },
+  { icon: 'swap_horiz', label: 'Transferencia Instantánea', color: 'text-primary' },
+  { icon: 'security', label: 'Pagos Seguros', color: 'text-accent' },
+];
+---
+
+<section class="border-y border-slate-100 bg-white py-12">
+  <div class="mx-auto max-w-7xl px-6">
+    <div class="grid grid-cols-2 gap-8 md:grid-cols-4">
+      {trustItems.map((item, index) => (
+        <div class={`reveal stagger-${index + 1} flex items-center justify-center gap-4`}>
+          <span class={`material-icons-round text-3xl ${item.color}`}>{item.icon}</span>
+          <span class="font-bold text-slate-600">{item.label}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

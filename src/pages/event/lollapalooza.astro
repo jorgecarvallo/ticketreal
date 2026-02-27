@@ -1,0 +1,228 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+// Datos del evento - estructura reutilizable
+const event = {
+  slug: 'lollapalooza',
+  name: 'Lollapalooza Chile 2026',
+  dates: '20 - 22 de Marzo, 2026',
+  time: 'Viernes 12:00 PM',
+  venue: 'Parque Cerrillos',
+  address: 'Av. Pedro Aguirre Cerda 6100, Santiago',
+  image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDDMnVhQHKHs_AhFEPGLuwt6CjcVBS-IqjLPRQT9pljmRNo2d-4piWx7y06z4sJn84oBuwSGarZ_p3M8A80FSPaV7nE7JDj9y0ELQPjWFqD_t6N0_NC88-ct9LY55n3hxcUK46PAolm32kg37OWkBgXrX0_kkp0YeabHWEHQ4oD-VTZyvHEw_ITf66pj_shCF0NsbyFEBM93Of3pAN2WDIUPpjksN7OHw-qUIyXWBIT7IIfd8SdMFhmsJuCGWu_l3WJDf7vsLeyZv9R',
+  ageRestriction: true,
+  description: 'Lollapalooza Chile regresa a Parque Cerrillos para su edición 2026, con un lineup curado de artistas de clase mundial, experiencias culinarias y activismo sustentable. Todas las entradas se emiten como activos digitales únicos en la red Stellar para garantizar 100% autenticidad y reventa controlada.',
+};
+
+const tickets = [
+  {
+    id: 'general',
+    name: 'General Admission',
+    description: 'Acceso a todos los escenarios y amenities estándar.',
+    price: 145000,
+    remaining: 42,
+    status: 'available',
+  },
+  {
+    id: 'vip',
+    name: 'Lolla Lounge VIP',
+    description: 'Áreas VIP, open bar y baños premium.',
+    price: 320000,
+    remaining: 12,
+    status: 'recommended',
+  },
+  {
+    id: 'premium',
+    name: 'Lolla Lounge Premium',
+    description: 'Todos los beneficios VIP + acceso lateral al escenario.',
+    price: 480000,
+    remaining: 0,
+    status: 'sold_out',
+  },
+];
+
+const formatPrice = (price: number) => `$${price.toLocaleString('es-CL')}`;
+---
+
+<Layout title={`${event.name} | TicketReal`} description={event.description}>
+  <div class="pb-32">
+    <!-- Nav -->
+    <nav class="fixed top-0 w-full z-50 glass-nav border-b border-primary/10">
+      <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <a href="/" class="w-10 h-10 flex items-center justify-center hover:bg-slate-100 rounded-full transition-colors">
+            <span class="material-icons-round">arrow_back</span>
+          </a>
+          <a href="/" class="text-xl font-extrabold tracking-tight text-primary">TicketReal</a>
+        </div>
+        <div class="flex items-center gap-3">
+          <button class="w-10 h-10 flex items-center justify-center hover:bg-slate-100 rounded-full transition-colors">
+            <span class="material-icons-round">share</span>
+          </button>
+          <button class="w-10 h-10 flex items-center justify-center hover:bg-slate-100 rounded-full transition-colors">
+            <span class="material-icons-round">favorite_border</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <main class="max-w-3xl mx-auto pt-16">
+      <!-- Hero Image -->
+      <div class="relative w-full aspect-video md:aspect-[21/9] overflow-hidden">
+        <img
+          src={event.image}
+          alt={event.name}
+          class="w-full h-full object-cover"
+        />
+        <div class="absolute bottom-4 left-4">
+          <div class="inline-flex items-center gap-1.5 bg-white/95 backdrop-blur px-3 py-1.5 rounded-full shadow-lg border border-primary/20">
+            <span class="material-icons-round text-primary text-sm">verified</span>
+            <span class="text-[11px] font-bold uppercase tracking-wider">Organizador Verificado</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Event Info -->
+      <div class="px-6 py-8 space-y-4">
+        <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight leading-tight">
+          {event.name}
+        </h1>
+
+        <div class="space-y-3">
+          <div class="flex items-center gap-3 text-slate-600">
+            <div class="w-10 h-10 bg-slate-100 rounded-xl flex items-center justify-center text-primary">
+              <span class="material-icons-round">calendar_today</span>
+            </div>
+            <div>
+              <p class="font-bold text-sm leading-tight text-neutral-900">{event.dates}</p>
+              <p class="text-xs">Comienza {event.time}</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3 text-slate-600">
+            <div class="w-10 h-10 bg-slate-100 rounded-xl flex items-center justify-center text-primary">
+              <span class="material-icons-round">place</span>
+            </div>
+            <div>
+              <p class="font-bold text-sm leading-tight text-neutral-900">{event.venue}</p>
+              <p class="text-xs">{event.address}</p>
+            </div>
+          </div>
+        </div>
+
+        {event.ageRestriction && (
+          <div class="bg-blue-50 border border-blue-100 p-4 rounded-2xl flex items-center gap-4">
+            <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center text-white shrink-0">
+              <span class="material-symbols-outlined text-3xl font-light">verified_user</span>
+            </div>
+            <div>
+              <h4 class="font-extrabold text-sm text-primary">Entrada +18 Verificada</h4>
+              <p class="text-xs text-slate-500 leading-snug">Este evento requiere verificación de identidad blockchain. Asegúrate de tener tu ID actualizado en tu perfil.</p>
+            </div>
+          </div>
+        )}
+      </div>
+
+      <!-- Ticket Selection -->
+      <div class="px-6 pb-12 space-y-6">
+        <h2 class="text-xl font-extrabold">Selecciona tus Entradas</h2>
+
+        {tickets.map((ticket) => (
+          <div class={`p-5 bg-white rounded-2xl shadow-sm transition-shadow ${
+            ticket.status === 'recommended'
+              ? 'border-2 border-accent/30 relative'
+              : ticket.status === 'sold_out'
+                ? 'border border-slate-100 opacity-80'
+                : 'border border-slate-100 hover:shadow-md cursor-pointer'
+          }`}>
+            {ticket.status === 'recommended' && (
+              <div class="absolute -top-3 left-5 bg-accent text-white text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-widest shadow-lg">
+                Recomendado
+              </div>
+            )}
+
+            <div class="flex justify-between items-start mb-4">
+              <div>
+                <h3 class="font-bold text-lg mb-1">{ticket.name}</h3>
+                <p class="text-xs text-slate-500">{ticket.description}</p>
+              </div>
+              <div class="text-right">
+                {ticket.status === 'sold_out' ? (
+                  <div class="bg-red-50 text-red-500 px-2 py-1 rounded text-[10px] font-bold uppercase tracking-tighter">
+                    Agotado
+                  </div>
+                ) : ticket.status === 'recommended' ? (
+                  <div class="bg-amber-100 text-accent px-2 py-1 rounded text-[10px] font-bold uppercase tracking-tighter">
+                    {ticket.remaining} Disponibles
+                  </div>
+                ) : (
+                  <div class="bg-slate-100 text-slate-600 px-2 py-1 rounded text-[10px] font-bold uppercase tracking-tighter">
+                    {ticket.remaining} Disponibles
+                  </div>
+                )}
+              </div>
+            </div>
+
+            <div class="flex justify-between items-end">
+              <div class="space-y-1">
+                <p class={`text-2xl font-black ${
+                  ticket.status === 'recommended'
+                    ? 'text-accent'
+                    : ticket.status === 'sold_out'
+                      ? 'text-slate-400'
+                      : 'text-primary'
+                }`}>
+                  {formatPrice(ticket.price)} <span class="text-xs font-medium text-slate-400">CLP</span>
+                </p>
+                <p class="text-[10px] text-slate-400">+ Cargos incluidos</p>
+              </div>
+
+              {ticket.status === 'sold_out' ? (
+                <button class="px-6 py-2 bg-slate-100 text-slate-400 rounded-lg font-bold text-sm cursor-not-allowed" disabled>
+                  Lista de espera
+                </button>
+              ) : (
+                <div class="flex items-center gap-3 bg-slate-50 px-2 py-1.5 rounded-lg border border-slate-100">
+                  <button class="w-8 h-8 rounded-md bg-white flex items-center justify-center text-primary border border-slate-200 shadow-sm">-</button>
+                  <span class="font-bold min-w-[20px] text-center">0</span>
+                  <button class="w-8 h-8 rounded-md bg-primary text-white flex items-center justify-center shadow-md">+</button>
+                </div>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <!-- About -->
+      <div class="px-6 pb-24 space-y-4">
+        <h2 class="text-xl font-extrabold">Sobre el Evento</h2>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          {event.description}
+        </p>
+        <button class="text-primary text-sm font-bold flex items-center gap-1">
+          Leer más <span class="material-icons-round text-sm">expand_more</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- Sticky Bottom -->
+    <div class="sticky-bottom">
+      <div class="max-w-3xl mx-auto px-6 py-5 flex items-center justify-between gap-6">
+        <div class="flex flex-col">
+          <span class="text-xs text-slate-500 font-medium">Precio Total</span>
+          <div class="flex items-baseline gap-1">
+            <span class="text-xl font-black text-neutral-900">$0</span>
+            <span class="text-[10px] text-slate-400 font-bold">CLP</span>
+          </div>
+        </div>
+        <a
+          href="/checkout"
+          class="flex-1 bg-primary text-white py-4 rounded-xl font-bold shadow-xl shadow-primary/25 hover:bg-blue-700 active:scale-[0.98] transition-all flex items-center justify-center gap-2 text-center"
+        >
+          Comprar Entrada
+          <span class="material-icons-round text-lg">arrow_forward</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</Layout>

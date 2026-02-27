@@ -1,0 +1,65 @@
+---
+const features = [
+  {
+    icon: 'fingerprint',
+    title: 'Entradas Digitales Únicas',
+    description: 'Cada entrada es un activo único en la blockchain de Stellar, imposible de falsificar o duplicar.',
+    accentBlue: true,
+  },
+  {
+    icon: 'gavel',
+    title: 'Reventa Controlada',
+    description: 'Los organizadores establecen precios máximos de reventa, protegiendo a los fans de bots y especuladores.',
+    accentBlue: false,
+  },
+  {
+    icon: 'how_to_reg',
+    title: 'Verificación de Edad',
+    description: 'Para eventos +18, verificamos la edad sin exponer datos personales usando pruebas criptográficas (ZK proofs).',
+    accentBlue: true,
+  },
+  {
+    icon: 'auto_awesome',
+    title: 'Entradas Coleccionables',
+    description: 'Después del evento, tu entrada se transforma en un recuerdo digital coleccionable en tu wallet.',
+    accentBlue: false,
+  },
+  {
+    icon: 'loyalty',
+    title: 'Recompensas de Fidelidad',
+    description: 'Obtén acceso prioritario a futuros eventos basado en tu historial de asistencia verificado.',
+    accentBlue: true,
+  },
+  {
+    icon: 'payments',
+    title: 'Múltiples Métodos de Pago',
+    description: 'Checkout sin fricción usando tarjetas, Mercado Pago, stablecoins o tu wallet crypto favorita.',
+    accentBlue: false,
+  },
+];
+---
+
+<section id="caracteristicas" class="bg-slate-50 px-6 py-24">
+  <div class="mx-auto max-w-7xl">
+    <div class="reveal mb-16 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+      <div>
+        <h2 class="mb-4 text-4xl font-extrabold">Diseñado para la Confianza</h2>
+        <p class="max-w-xl text-lg text-slate-500">
+          Resolvimos los mayores problemas de la industria de ticketing usando tecnología blockchain de última generación.
+        </p>
+      </div>
+    </div>
+
+    <div class="grid gap-6 md:grid-cols-3">
+      {features.map((feature, index) => (
+        <div class={`reveal stagger-${index + 1} rounded-2xl border bg-white p-8 transition-colors ${feature.accentBlue ? 'border-slate-100 hover:border-primary/50' : 'border-slate-100 hover:border-accent/50'}`}>
+          <div class={`mb-6 flex h-12 w-12 items-center justify-center rounded-lg ${feature.accentBlue ? 'bg-blue-50 text-primary' : 'bg-amber-50 text-accent'}`}>
+            <span class="material-icons-round">{feature.icon}</span>
+          </div>
+          <h3 class="mb-3 text-xl font-bold">{feature.title}</h3>
+          <p class="text-sm leading-relaxed text-slate-500">{feature.description}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

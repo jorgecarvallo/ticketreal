@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Secure Checkout | TicketReal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "primary": "#135bec",
+                "accent-amber": "#f59e0b",
+                "background-light": "#f6f6f8",
+                "background-dark": "#101622",
+                "neutral-900": "#0f172a",
+                "neutral-100": "#f1f5f9",
+              },
+              fontFamily: {
+                "display": ["Manrope", "sans-serif"]
+              },
+              borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "3xl": "1.5rem", "full": "9999px"},
+            },
+          },
+        }
+    </script>
+<style type="text/tailwindcss">
+        body { font-family: 'Manrope', sans-serif; }
+        .glass-header {
+            backdrop-filter: blur(12px);
+            background-color: rgba(255, 255, 255, 0.8);
+        }
+        .dark .glass-header {
+            background-color: rgba(16, 22, 34, 0.8);
+        }
+        .payment-option-radio:checked + label {
+            border-color: #135bec;
+            background-color: rgba(19, 91, 236, 0.04);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-neutral-900 dark:text-white antialiased min-h-screen">
+<header class="fixed top-0 w-full z-50 glass-header border-b border-slate-200 dark:border-slate-800">
+<div class="max-w-xl mx-auto px-6 h-16 flex items-center justify-between">
+<button class="w-10 h-10 flex items-center justify-start text-slate-600 dark:text-slate-400">
+<span class="material-icons-round">arrow_back_ios</span>
+</button>
+<h1 class="text-lg font-bold">Secure Checkout</h1>
+<div class="w-10 h-10 flex items-center justify-end">
+<span class="material-icons-round text-primary">lock</span>
+</div>
+</div>
+</header>
+<main class="pt-24 pb-32 px-4 max-w-xl mx-auto">
+<div class="bg-white dark:bg-slate-800 rounded-3xl p-6 shadow-sm border border-slate-100 dark:border-slate-700 mb-8">
+<div class="flex items-center gap-4 mb-6">
+<div class="w-16 h-16 rounded-2xl overflow-hidden">
+<img alt="Lollapalooza" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAH2JBI7ZhqioedOXhSnf5jzsRUrrBpAP4HV5qHdQ7uUMc8OTWjlZ-cdwFLtNfObPwj6sxCxS1rog_e4LDrDnqVsUlqtyWprAHo1x1fzvLDNEOqljRAG3qkxA3x2cZ-1pLi7O9cR3e6Vfsg7wf7cqSKQ6s0Rfp7VmuRp8O6j-v9C1QZCi4d76e3pQNnKalj8eiPzVP5wN_YbhNk8eVUdKOV_6kK7UP0htZEezhU1If1ApxUdVbT5G9HUcGRk-UNbZ2t-HTl6RvuSvnB"/>
+</div>
+<div>
+<h2 class="font-extrabold text-xl text-neutral-900 dark:text-white">Lollapalooza Chile</h2>
+<p class="text-slate-500 text-sm font-medium">General Admission • 1 Ticket</p>
+</div>
+</div>
+<div class="space-y-3 pt-4 border-t border-slate-50 dark:border-slate-700">
+<div class="flex justify-between text-sm">
+<span class="text-slate-500">Ticket Price</span>
+<span class="font-bold">$40.000 CLP</span>
+</div>
+<div class="flex justify-between text-sm">
+<span class="text-slate-500">Service Fee</span>
+<span class="font-bold">$5.000 CLP</span>
+</div>
+<div class="flex justify-between text-lg pt-2">
+<span class="font-extrabold">Total Amount</span>
+<span class="font-extrabold text-primary">$45.000 CLP</span>
+</div>
+</div>
+</div>
+<div class="space-y-4">
+<h3 class="text-sm font-bold text-slate-400 uppercase tracking-widest px-1">Payment Method</h3>
+<div class="relative">
+<input checked="" class="payment-option-radio hidden" id="credit_card" name="payment" type="radio"/>
+<label class="block p-5 bg-white dark:bg-slate-800 rounded-2xl border-2 border-transparent shadow-sm cursor-pointer transition-all" for="credit_card">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-3">
+<span class="material-icons-round text-primary">credit_card</span>
+<span class="font-bold">Credit or Debit Card</span>
+</div>
+<div class="flex gap-1">
+<div class="h-4 w-6 bg-slate-100 dark:bg-slate-700 rounded-sm"></div>
+<div class="h-4 w-6 bg-slate-100 dark:bg-slate-700 rounded-sm"></div>
+</div>
+</div>
+<div class="space-y-4">
+<div>
+<label class="text-[10px] font-bold text-slate-400 uppercase ml-1">Card Number</label>
+<input class="w-full mt-1 bg-slate-50 dark:bg-slate-900/50 border-none rounded-xl text-sm focus:ring-2 focus:ring-primary" placeholder="0000 0000 0000 0000" type="text"/>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="text-[10px] font-bold text-slate-400 uppercase ml-1">Expiry</label>
+<input class="w-full mt-1 bg-slate-50 dark:bg-slate-900/50 border-none rounded-xl text-sm focus:ring-2 focus:ring-primary text-center" placeholder="MM/YY" type="text"/>
+</div>
+<div>
+<label class="text-[10px] font-bold text-slate-400 uppercase ml-1">CVV</label>
+<input class="w-full mt-1 bg-slate-50 dark:bg-slate-900/50 border-none rounded-xl text-sm focus:ring-2 focus:ring-primary text-center" placeholder="***" type="text"/>
+</div>
+</div>
+</div>
+</label>
+</div>
+<div class="relative">
+<input class="payment-option-radio hidden" id="mercado_pago" name="payment" type="radio"/>
+<label class="flex items-center justify-between p-5 bg-white dark:bg-slate-800 rounded-2xl border-2 border-transparent shadow-sm cursor-pointer transition-all" for="mercado_pago">
+<div class="flex items-center gap-3">
+<span class="material-icons-round text-[#009EE3]">account_balance_wallet</span>
+<span class="font-bold">Mercado Pago</span>
+</div>
+<span class="material-icons-round text-slate-300">chevron_right</span>
+</label>
+</div>
+<div class="relative">
+<input class="payment-option-radio hidden" id="stellar" name="payment" type="radio"/>
+<label class="flex items-center justify-between p-5 bg-white dark:bg-slate-800 rounded-2xl border-2 border-transparent shadow-sm cursor-pointer transition-all" for="stellar">
+<div class="flex items-center gap-3">
+<span class="material-icons-round text-black dark:text-white">auto_awesome</span>
+<div>
+<span class="font-bold block leading-tight">Stellar Wallet</span>
+<span class="text-[10px] text-slate-500 font-bold uppercase tracking-tight">USDC / XLM accepted</span>
+</div>
+</div>
+<span class="material-icons-round text-slate-300">chevron_right</span>
+</label>
+</div>
+</div>
+<div class="mt-8 flex flex-col items-center gap-4">
+<div class="flex items-center gap-2 text-green-500 font-bold text-xs uppercase tracking-widest">
+<span class="material-icons-round text-sm">verified</span>
+            Secure encrypted transaction
+        </div>
+<p class="text-[10px] text-slate-400 text-center max-w-[280px] leading-relaxed">
+            By clicking Pay, you agree to TicketReal's Terms of Service and Privacy Policy. All tickets are secured on the Stellar network.
+        </p>
+</div>
+</main>
+<footer class="fixed bottom-0 w-full p-4 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border-t border-slate-100 dark:border-slate-800">
+<div class="max-w-xl mx-auto">
+<button class="w-full bg-primary text-white py-4 rounded-2xl font-bold text-lg shadow-xl shadow-primary/20 hover:bg-blue-700 transition-all flex items-center justify-center gap-2">
+            Pay $45.000 CLP
+        </button>
+</div>
+</footer>
+
+</body></html>

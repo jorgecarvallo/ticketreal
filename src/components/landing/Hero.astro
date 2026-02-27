@@ -1,0 +1,71 @@
+---
+// Hero section — primera impresión de la landing
+---
+
+<section class="overflow-hidden px-6 pt-40 pb-24">
+  <div class="mx-auto grid max-w-7xl items-center gap-16 lg:grid-cols-2">
+    <!-- Copy -->
+    <div class="space-y-8">
+      <div class="reveal stagger-1 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-4 py-1.5 text-sm font-bold text-primary">
+        <span class="flex h-2 w-2 animate-pulse rounded-full bg-primary"></span>
+        Disponible en Chile, Argentina y México
+      </div>
+
+      <h1 class="reveal stagger-2 text-5xl font-extrabold leading-[1.1] tracking-tight md:text-7xl">
+        El Futuro de las Entradas es
+        <span class="text-primary">Anti&#8209;Fraude</span>
+      </h1>
+
+      <p class="reveal stagger-3 max-w-xl text-xl leading-relaxed text-slate-600">
+        Ticketing seguro, transparente y con mercado secundario controlado, impulsado por blockchain Stellar.
+        Eliminamos la reventa abusiva para que disfrutes sin preocupaciones.
+      </p>
+
+      <div class="reveal stagger-4 flex flex-col gap-4 sm:flex-row">
+        <a
+          href="#eventos"
+          class="flex items-center justify-center gap-2 rounded-xl bg-primary px-8 py-4 text-lg font-bold text-white shadow-xl shadow-primary/25 transition-transform hover:-translate-y-0.5"
+        >
+          Comprar Entradas
+          <span class="material-icons-round">arrow_forward</span>
+        </a>
+        <a
+          href="#organizadores"
+          class="flex items-center justify-center gap-2 rounded-xl border-2 border-primary px-8 py-4 text-lg font-bold text-primary transition-colors hover:bg-primary/5"
+        >
+          Organiza un Evento
+        </a>
+      </div>
+    </div>
+
+    <!-- Visual -->
+    <div class="reveal-right relative">
+      <div class="absolute -z-10 top-1/2 left-1/2 h-[120%] w-[120%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/5 blur-3xl"></div>
+
+      <div class="rotate-2 transform rounded-3xl border border-slate-100 bg-white p-4 shadow-2xl">
+        <img
+          src="/concert_main.jpg"
+          alt="Concierto en vivo"
+          class="h-[450px] w-full rounded-2xl object-cover"
+        />
+
+        <!-- Blockchain status card -->
+        <div class="absolute bottom-10 left-[-20px] -rotate-2 transform rounded-2xl border border-slate-100 bg-white p-6 shadow-xl max-w-xs">
+          <div class="mb-4 flex items-center gap-3">
+            <div class="rounded-full bg-green-100 p-2">
+              <span class="material-icons-round text-green-600">verified</span>
+            </div>
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Estado Blockchain</p>
+              <p class="text-sm font-bold">Propiedad Verificada</p>
+            </div>
+          </div>
+          <div class="h-2 w-full overflow-hidden rounded-full bg-slate-100">
+            <div class="h-full w-full bg-primary"></div>
+          </div>
+          <p class="mt-2 font-mono text-[10px] text-slate-400">TX: 0x82...91f2 stellar-network</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

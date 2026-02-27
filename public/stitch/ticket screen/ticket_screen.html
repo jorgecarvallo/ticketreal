@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>My Ticket | TicketReal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "primary": "#135bec",
+                "accent-amber": "#f59e0b",
+                "background-light": "#f6f6f8",
+                "background-dark": "#101622",
+                "neutral-900": "#0f172a",
+                "neutral-100": "#f1f5f9",
+              },
+              fontFamily: {
+                "display": ["Manrope", "sans-serif"]
+              },
+              borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+            },
+          },
+        }
+    </script>
+<style type="text/tailwindcss">
+        body { font-family: 'Manrope', sans-serif; }
+        .glass-nav {
+            backdrop-filter: blur(12px);
+            background-color: rgba(246, 246, 248, 0.8);
+        }
+        .holographic-border {
+            position: relative;
+            background: white;
+            padding: 2px;
+            border-radius: 2rem;
+            background-image: linear-gradient(
+                45deg,
+                #135bec,
+                #f59e0b,
+                #8b5cf6,
+                #135bec
+            );
+            background-size: 400% 400%;
+            box-shadow: 0 10px 30px -10px rgba(19, 91, 236, 0.2);
+        }
+        .ticket-cut {
+            position: relative;
+        }
+        .ticket-cut::before, .ticket-cut::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #f6f6f8;
+            border-radius: 50%;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 10;
+        }
+        .ticket-cut::before { left: -11px; }
+        .ticket-cut::after { right: -11px; }
+        .qr-gradient {
+            background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-neutral-900 dark:text-white antialiased">
+<nav class="fixed top-0 w-full z-50 glass-nav border-b border-primary/10">
+<div class="max-w-5xl mx-auto px-6 h-20 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+<span class="material-icons-round text-white">confirmation_number</span>
+</div>
+<span class="text-2xl font-extrabold tracking-tight text-primary">TicketReal</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden sm:flex items-center gap-2 px-3 py-1.5 bg-green-100 text-green-700 rounded-full text-xs font-bold">
+<span class="material-icons-round text-sm">verified</span>
+                Account Verified
+            </div>
+<button class="w-10 h-10 rounded-full bg-slate-200 flex items-center justify-center text-slate-600">
+<span class="material-icons-round">person</span>
+</button>
+</div>
+</div>
+</nav>
+<main class="pt-32 pb-20 px-6">
+<div class="max-w-md mx-auto">
+<a class="inline-flex items-center gap-2 text-slate-500 hover:text-primary transition-colors mb-6 font-bold text-sm" href="#">
+<span class="material-icons-round text-sm">arrow_back</span>
+            Back to My Events
+        </a>
+<div class="holographic-border mb-8">
+<div class="bg-white rounded-[1.9rem] overflow-hidden">
+<div class="relative h-48">
+<img alt="Lollapalooza 2026 Header" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAH2JBI7ZhqioedOXhSnf5jzsRUrrBpAP4HV5qHdQ7uUMc8OTWjlZ-cdwFLtNfObPwj6sxCxS1rog_e4LDrDnqVsUlqtyWprAHo1x1fzvLDNEOqljRAG3qkxA3x2cZ-1pLi7O9cR3e6Vfsg7wf7cqSKQ6s0Rfp7VmuRp8O6j-v9C1QZCi4d76e3pQNnKalj8eiPzVP5wN_YbhNk8eVUdKOV_6kK7UP0htZEezhU1If1ApxUdVbT5G9HUcGRk-UNbZ2t-HTl6RvuSvnB"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+<div class="absolute bottom-6 left-6 right-6">
+<div class="flex justify-between items-end">
+<div>
+<h1 class="text-white text-3xl font-extrabold tracking-tight">Lollapalooza 2026</h1>
+<p class="text-white/80 text-sm font-medium">General Admission • Weekend Pass</p>
+</div>
+<div class="bg-white/20 backdrop-blur-md border border-white/30 text-white px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider">
+                                Verified ✓
+                            </div>
+</div>
+</div>
+</div>
+<div class="p-8">
+<div class="grid grid-cols-2 gap-6 mb-8">
+<div>
+<p class="text-[10px] uppercase tracking-widest text-slate-400 font-bold mb-1">Date</p>
+<p class="font-bold text-slate-800">March 20-22, 2026</p>
+</div>
+<div>
+<p class="text-[10px] uppercase tracking-widest text-slate-400 font-bold mb-1">Venue</p>
+<p class="font-bold text-slate-800">Parque Cerrillos</p>
+</div>
+<div>
+<p class="text-[10px] uppercase tracking-widest text-slate-400 font-bold mb-1">Gate</p>
+<p class="font-bold text-slate-800">North Entrance</p>
+</div>
+<div>
+<p class="text-[10px] uppercase tracking-widest text-slate-400 font-bold mb-1">Order #</p>
+<p class="font-bold text-slate-800">TR-992104</p>
+</div>
+</div>
+<div class="ticket-cut border-t-2 border-dashed border-slate-100 py-10 flex flex-col items-center">
+<div class="qr-gradient p-4 rounded-3xl border border-slate-100 shadow-inner mb-4">
+<div class="w-48 h-48 bg-white p-2 rounded-xl">
+<img alt="Secure QR Code" class="w-full h-full opacity-90" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDD4zy1dEP65NKaB8U3VTON2HUUBmmVPqRxxKSoH4AtW7LqrEm3hBIakSi9Ah3sArWVxVBGodJ3CsW1iJMHhqR9hapVBDGIzga1UG3bpsI09d8pXWA4DmSjjFoFTOBUDbX25wT8-VuTBQFUO76eqlZVCBaEDfLn-zEeNatngS5D_3bGxbxQuzExbHENUuRBZGNu8GLjxxZzBdqzvUkvy2iB5LDREXhsII6pyAXIVQHyB85_9NMLUfdAdc5CEKxalOWmvtk77RCeDlAw"/>
+</div>
+</div>
+<div class="text-center">
+<p class="text-xs font-bold text-primary flex items-center justify-center gap-1 mb-1">
+<span class="material-symbols-outlined text-[16px]">sync</span>
+                                Dynamic Refreshing Code
+                            </p>
+<p class="text-[10px] text-slate-400 font-mono">ID: 0x82...91f2 • STELLAR NETWORK</p>
+</div>
+</div>
+<div class="bg-slate-50 rounded-2xl p-4 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+<span class="material-icons-round text-primary">person</span>
+</div>
+<div>
+<p class="text-xs text-slate-500 font-bold uppercase tracking-wider leading-none mb-1">Guest</p>
+<p class="font-bold text-sm">Alex Thompson</p>
+</div>
+</div>
+<span class="material-icons-round text-slate-300">verified</span>
+</div>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4 mb-12">
+<button class="flex flex-col items-center justify-center gap-2 p-4 bg-white border border-slate-200 rounded-2xl hover:border-primary/50 hover:bg-primary/5 transition-all group">
+<span class="material-icons-round text-primary group-hover:scale-110 transition-transform">send</span>
+<span class="text-sm font-bold text-slate-700">Transfer Ticket</span>
+</button>
+<button class="flex flex-col items-center justify-center gap-2 p-4 bg-white border border-slate-200 rounded-2xl hover:border-accent-amber/50 hover:bg-accent-amber/5 transition-all group">
+<span class="material-icons-round text-accent-amber group-hover:scale-110 transition-transform">sell</span>
+<span class="text-sm font-bold text-slate-700">Resale Ticket</span>
+</button>
+</div>
+<div class="bg-neutral-900 rounded-3xl p-6 shadow-2xl overflow-hidden relative">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/20 blur-[60px] rounded-full"></div>
+<div class="flex gap-4 items-start relative z-10">
+<div class="w-24 h-24 rounded-xl overflow-hidden flex-shrink-0 border border-white/20">
+<img alt="NFT Preview" class="w-full h-full object-cover grayscale brightness-75 hover:grayscale-0 transition-all cursor-pointer" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAFpTaK6qqRCapOg3SXZRLzy7FOcWlc5WKs2-Qr_MnD77QrSpOV-vmRjo9R5AAKPFDF1S026MhsSAzFpIHqydhILTMPGrul0KTKghAfbaDelf1UKJFMYF02VzrizauUc5GvMrbLYE0G-814LJ1JaK4hV9ZmSta-YxIHBEtBhy-Rj-ubmCKuL7puhK1jgFVfBrLjVQ-jUhClo7VME5hMLoSggsGndd7JsXdEwlRi2qj4G6U0Blzb_w3Phdtg928XcXLA3meaRx4pNRBR"/>
+</div>
+<div>
+<h3 class="text-white font-bold mb-2 flex items-center gap-2">
+                        Digital Collectible
+                        <span class="bg-accent-amber text-[8px] text-black px-1.5 py-0.5 rounded font-black uppercase">Post-Event</span>
+</h3>
+<p class="text-slate-400 text-xs leading-relaxed mb-4">
+                        After the final encore, this ticket will transform into a unique digital memento on the blockchain. 
+                    </p>
+<div class="flex items-center gap-2 text-primary text-xs font-bold cursor-pointer hover:underline">
+                        Learn how it works
+                        <span class="material-icons-round text-sm">open_in_new</span>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-12 text-center">
+<div class="inline-flex items-center gap-2 text-slate-400 mb-2">
+<span class="material-icons-round text-sm">lock</span>
+<span class="text-[10px] font-bold uppercase tracking-[2px]">Encrypted &amp; Fraud-Proof</span>
+</div>
+<p class="text-[10px] text-slate-400 max-w-[280px] mx-auto">
+                Powered by Stellar Blockchain technology. This ticket is tied to your account and can only be scanned once.
+            </p>
+</div>
+</div>
+</main>
+<footer class="bg-neutral-900 text-slate-500 py-10 px-6 border-t border-slate-800">
+<div class="max-w-5xl mx-auto flex flex-col items-center gap-6">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 bg-primary/20 rounded-md flex items-center justify-center">
+<span class="material-icons-round text-primary text-xs">confirmation_number</span>
+</div>
+<span class="text-lg font-extrabold tracking-tight text-white">TicketReal</span>
+</div>
+<div class="flex gap-6 text-xs font-bold uppercase tracking-widest">
+<a class="hover:text-white transition-colors" href="#">Support</a>
+<a class="hover:text-white transition-colors" href="#">Terms</a>
+<a class="hover:text-white transition-colors" href="#">Safety</a>
+</div>
+<div class="flex items-center gap-2 grayscale opacity-40">
+<span class="text-[10px] font-bold uppercase tracking-widest text-slate-500">Secured by</span>
+<div class="flex items-center gap-1">
+<div class="w-4 h-4 bg-white rounded-full flex items-center justify-center">
+<span class="material-icons-round text-[10px] text-black font-bold">star</span>
+</div>
+<span class="text-white font-black text-xs tracking-tighter italic">STELLAR</span>
+</div>
+</div>
+</div>
+</footer>
+
+</body></html>

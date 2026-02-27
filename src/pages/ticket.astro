@@ -1,0 +1,209 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+// Datos del ticket - estructura reutilizable
+const ticket = {
+  orderId: 'TR-992104',
+  event: {
+    name: 'Lollapalooza 2026',
+    dates: '20-22 de Marzo, 2026',
+    venue: 'Parque Cerrillos',
+    gate: 'Entrada Norte',
+    image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAH2JBI7ZhqioedOXhSnf5jzsRUrrBpAP4HV5qHdQ7uUMc8OTWjlZ-cdwFLtNfObPwj6sxCxS1rog_e4LDrDnqVsUlqtyWprAHo1x1fzvLDNEOqljRAG3qkxA3x2cZ-1pLi7O9cR3e6Vfsg7wf7cqSKQ6s0Rfp7VmuRp8O6j-v9C1QZCi4d76e3pQNnKalj8eiPzVP5wN_YbhNk8eVUdKOV_6kK7UP0htZEezhU1If1ApxUdVbT5G9HUcGRk-UNbZ2t-HTl6RvuSvnB',
+  },
+  ticketType: 'General Admission',
+  passType: 'Weekend Pass',
+  guest: 'Alex Thompson',
+  blockchainId: '0x82...91f2',
+  qrCode: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDD4zy1dEP65NKaB8U3VTON2HUUBmmVPqRxxKSoH4AtW7LqrEm3hBIakSi9Ah3sArWVxVBGodJ3CsW1iJMHhqR9hapVBDGIzga1UG3bpsI09d8pXWA4DmSjjFoFTOBUDbX25wT8-VuTBQFUO76eqlZVCBaEDfLn-zEeNatngS5D_3bGxbxQuzExbHENUuRBZGNu8GLjxxZzBdqzvUkvy2iB5LDREXhsII6pyAXIVQHyB85_9NMLUfdAdc5CEKxalOWmvtk77RCeDlAw',
+  collectiblePreview: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAFpTaK6qqRCapOg3SXZRLzy7FOcWlc5WKs2-Qr_MnD77QrSpOV-vmRjo9R5AAKPFDF1S026MhsSAzFpIHqydhILTMPGrul0KTKghAfbaDelf1UKJFMYF02VzrizauUc5GvMrbLYE0G-814LJ1JaK4hV9ZmSta-YxIHBEtBhy-Rj-ubmCKuL7puhK1jgFVfBrLjVQ-jUhClo7VME5hMLoSggsGndd7JsXdEwlRi2qj4G6U0Blzb_w3Phdtg928XcXLA3meaRx4pNRBR',
+};
+
+const ticketDetails = [
+  { label: 'Fecha', value: ticket.event.dates },
+  { label: 'Lugar', value: ticket.event.venue },
+  { label: 'Puerta', value: ticket.event.gate },
+  { label: 'Orden #', value: ticket.orderId },
+];
+---
+
+<Layout title="Mi Entrada | TicketReal">
+  <!-- Nav -->
+  <nav class="fixed top-0 w-full z-50 glass-nav border-b border-primary/10">
+    <div class="max-w-5xl mx-auto px-6 h-20 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <a href="/" class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+          <span class="material-icons-round text-white">confirmation_number</span>
+        </a>
+        <a href="/" class="text-2xl font-extrabold tracking-tight text-primary">TicketReal</a>
+      </div>
+      <div class="flex items-center gap-4">
+        <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 bg-green-100 text-green-700 rounded-full text-xs font-bold">
+          <span class="material-icons-round text-sm">verified</span>
+          Cuenta Verificada
+        </div>
+        <button class="w-10 h-10 rounded-full bg-slate-200 flex items-center justify-center text-slate-600">
+          <span class="material-icons-round">person</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="pt-32 pb-20 px-6">
+    <div class="max-w-md mx-auto">
+      <!-- Back Link -->
+      <a href="/" class="inline-flex items-center gap-2 text-slate-500 hover:text-primary transition-colors mb-6 font-bold text-sm">
+        <span class="material-icons-round text-sm">arrow_back</span>
+        Volver a Mis Eventos
+      </a>
+
+      <!-- Ticket Card -->
+      <div class="holographic-border mb-8">
+        <div class="bg-white rounded-[1.9rem] overflow-hidden">
+          <!-- Header Image -->
+          <div class="relative h-48">
+            <img
+              src={ticket.event.image}
+              alt={ticket.event.name}
+              class="w-full h-full object-cover"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+            <div class="absolute bottom-6 left-6 right-6">
+              <div class="flex justify-between items-end">
+                <div>
+                  <h1 class="text-white text-3xl font-extrabold tracking-tight">{ticket.event.name}</h1>
+                  <p class="text-white/80 text-sm font-medium">{ticket.ticketType} &bull; {ticket.passType}</p>
+                </div>
+                <div class="bg-white/20 backdrop-blur-md border border-white/30 text-white px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider">
+                  Verificado
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ticket Details -->
+          <div class="p-8">
+            <div class="grid grid-cols-2 gap-6 mb-8">
+              {ticketDetails.map((detail) => (
+                <div>
+                  <p class="text-[10px] uppercase tracking-widest text-slate-400 font-bold mb-1">{detail.label}</p>
+                  <p class="font-bold text-slate-800">{detail.value}</p>
+                </div>
+              ))}
+            </div>
+
+            <!-- QR Code -->
+            <div class="ticket-cut border-t-2 border-dashed border-slate-100 py-10 flex flex-col items-center">
+              <div class="qr-gradient p-4 rounded-3xl border border-slate-100 shadow-inner mb-4">
+                <div class="w-48 h-48 bg-white p-2 rounded-xl">
+                  <img
+                    src={ticket.qrCode}
+                    alt="Código QR Seguro"
+                    class="w-full h-full opacity-90"
+                  />
+                </div>
+              </div>
+              <div class="text-center">
+                <p class="text-xs font-bold text-primary flex items-center justify-center gap-1 mb-1">
+                  <span class="material-symbols-outlined text-[16px]">sync</span>
+                  Código Dinámico Actualizable
+                </p>
+                <p class="text-[10px] text-slate-400 font-mono">ID: {ticket.blockchainId} &bull; STELLAR NETWORK</p>
+              </div>
+            </div>
+
+            <!-- Guest Info -->
+            <div class="bg-slate-50 rounded-2xl p-4 flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+                  <span class="material-icons-round text-primary">person</span>
+                </div>
+                <div>
+                  <p class="text-xs text-slate-500 font-bold uppercase tracking-wider leading-none mb-1">Invitado</p>
+                  <p class="font-bold text-sm">{ticket.guest}</p>
+                </div>
+              </div>
+              <span class="material-icons-round text-slate-300">verified</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="grid grid-cols-2 gap-4 mb-12">
+        <button class="flex flex-col items-center justify-center gap-2 p-4 bg-white border border-slate-200 rounded-2xl hover:border-primary/50 hover:bg-primary/5 transition-all group">
+          <span class="material-icons-round text-primary group-hover:scale-110 transition-transform">send</span>
+          <span class="text-sm font-bold text-slate-700">Transferir Entrada</span>
+        </button>
+        <button class="flex flex-col items-center justify-center gap-2 p-4 bg-white border border-slate-200 rounded-2xl hover:border-accent/50 hover:bg-accent/5 transition-all group">
+          <span class="material-icons-round text-accent group-hover:scale-110 transition-transform">sell</span>
+          <span class="text-sm font-bold text-slate-700">Revender Entrada</span>
+        </button>
+      </div>
+
+      <!-- Digital Collectible Preview -->
+      <div class="bg-neutral-900 rounded-3xl p-6 shadow-2xl overflow-hidden relative">
+        <div class="absolute top-0 right-0 w-32 h-32 bg-primary/20 blur-[60px] rounded-full"></div>
+        <div class="flex gap-4 items-start relative z-10">
+          <div class="w-24 h-24 rounded-xl overflow-hidden flex-shrink-0 border border-white/20">
+            <img
+              src={ticket.collectiblePreview}
+              alt="Preview NFT"
+              class="w-full h-full object-cover grayscale brightness-75 hover:grayscale-0 transition-all cursor-pointer"
+            />
+          </div>
+          <div>
+            <h3 class="text-white font-bold mb-2 flex items-center gap-2">
+              Coleccionable Digital
+              <span class="bg-accent text-[8px] text-black px-1.5 py-0.5 rounded font-black uppercase">Post-Evento</span>
+            </h3>
+            <p class="text-slate-400 text-xs leading-relaxed mb-4">
+              Después del último encore, esta entrada se transformará en un recuerdo digital único en la blockchain.
+            </p>
+            <div class="flex items-center gap-2 text-primary text-xs font-bold cursor-pointer hover:underline">
+              Aprende cómo funciona
+              <span class="material-icons-round text-sm">open_in_new</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Security Footer -->
+      <div class="mt-12 text-center">
+        <div class="inline-flex items-center gap-2 text-slate-400 mb-2">
+          <span class="material-icons-round text-sm">lock</span>
+          <span class="text-[10px] font-bold uppercase tracking-[2px]">Encriptado y Anti-Fraude</span>
+        </div>
+        <p class="text-[10px] text-slate-400 max-w-[280px] mx-auto">
+          Impulsado por tecnología Stellar Blockchain. Esta entrada está vinculada a tu cuenta y solo puede ser escaneada una vez.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-neutral-900 text-slate-500 py-10 px-6 border-t border-slate-800">
+    <div class="max-w-5xl mx-auto flex flex-col items-center gap-6">
+      <a href="/" class="flex items-center gap-2">
+        <div class="w-6 h-6 bg-primary/20 rounded-md flex items-center justify-center">
+          <span class="material-icons-round text-primary text-xs">confirmation_number</span>
+        </div>
+        <span class="text-lg font-extrabold tracking-tight text-white">TicketReal</span>
+      </a>
+      <div class="flex gap-6 text-xs font-bold uppercase tracking-widest">
+        <a href="#" class="hover:text-white transition-colors">Soporte</a>
+        <a href="#" class="hover:text-white transition-colors">Términos</a>
+        <a href="#" class="hover:text-white transition-colors">Seguridad</a>
+      </div>
+      <div class="flex items-center gap-2 grayscale opacity-40">
+        <span class="text-[10px] font-bold uppercase tracking-widest text-slate-500">Asegurado por</span>
+        <div class="flex items-center gap-1">
+          <div class="w-4 h-4 bg-white rounded-full flex items-center justify-center">
+            <span class="material-icons-round text-[10px] text-black font-bold">star</span>
+          </div>
+          <span class="text-white font-black text-xs tracking-tighter italic">STELLAR</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+</Layout>

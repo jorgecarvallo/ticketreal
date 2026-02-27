@@ -1,0 +1,90 @@
+---
+const events = [
+  {
+    slug: 'lollapalooza',
+    name: 'Lollapalooza Chile',
+    venue: 'Parque Cerrillos, Santiago',
+    price: '$89.000',
+    badge: 'Partner Oficial',
+    icon: 'music_note',
+    gradient: 'from-primary/20 to-purple-500/20',
+  },
+  {
+    slug: 'lollapalooza', // placeholder - same page
+    name: 'Noche de Stand-Up',
+    venue: 'Teatro Caupolicán, Santiago',
+    price: '$25.000',
+    badge: null,
+    icon: 'mic',
+    gradient: 'from-accent/20 to-orange-500/20',
+  },
+  {
+    slug: 'lollapalooza', // placeholder - same page
+    name: 'Corona Capital',
+    venue: 'CDMX, México',
+    price: '$120.000',
+    badge: 'Agotándose',
+    icon: 'celebration',
+    gradient: 'from-green-500/20 to-primary/20',
+  },
+];
+---
+
+<section id="eventos" class="bg-bg-light px-6 py-24">
+  <div class="mx-auto max-w-7xl">
+    <div class="reveal mb-12 flex items-center justify-between">
+      <h2 class="text-4xl font-extrabold">Tendencia en Latinoamérica</h2>
+      <div class="hidden gap-2 sm:flex">
+        <button class="flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 transition-colors hover:bg-white">
+          <span class="material-icons-round">chevron_left</span>
+        </button>
+        <button class="flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 transition-colors hover:bg-white">
+          <span class="material-icons-round">chevron_right</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="grid gap-8 md:grid-cols-3">
+      {events.map((event, index) => (
+        <a href={`/event/${event.slug}`} class={`reveal stagger-${index + 1} group block cursor-pointer overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-lg transition-shadow hover:shadow-xl`}>
+          <!-- Image placeholder -->
+          <div class="relative h-48 overflow-hidden">
+            <div class={`flex h-full w-full items-center justify-center bg-gradient-to-br ${event.gradient} transition-transform duration-500 group-hover:scale-105`}>
+              <span class="material-icons-round text-6xl text-slate-300">{event.icon}</span>
+            </div>
+            {event.badge && (
+              <div class="absolute top-4 left-4 rounded bg-primary px-2 py-1 text-[10px] font-bold uppercase tracking-widest text-white">
+                {event.badge}
+              </div>
+            )}
+          </div>
+
+          <!-- Info -->
+          <div class="p-6">
+            <div class="mb-4 flex items-start justify-between">
+              <div>
+                <h3 class="mb-1 text-xl font-extrabold">{event.name}</h3>
+                <div class="flex items-center gap-1 text-sm text-slate-500">
+                  <span class="material-icons-round text-sm">place</span>
+                  {event.venue}
+                </div>
+              </div>
+              <div class="text-right">
+                <span class="block text-xl font-black text-primary">{event.price}</span>
+                <span class="text-xs text-slate-400">Desde</span>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between border-t border-slate-100 pt-4">
+              <div class="flex items-center gap-1 text-xs font-bold text-green-500">
+                <span class="material-icons-round text-sm">verified</span>
+                100% SEGURO
+              </div>
+              <span class="text-sm font-bold text-primary">Ver Entradas</span>
+            </div>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

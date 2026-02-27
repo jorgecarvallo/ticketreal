@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #135bec;
+  --color-primary-light: #3b82f6;
+  --color-accent: #f59e0b;
+  --color-bg-light: #f6f6f8;
+  --color-bg-dark: #101622;
+  --color-neutral-900: #0f172a;
+  --color-neutral-100: #f1f5f9;
+
+  --font-display: "Manrope", sans-serif;
+}
+
+/* Glass effect for navbars */
+.glass-nav {
+  backdrop-filter: blur(12px);
+  background-color: rgba(255, 255, 255, 0.8);
+}
+
+/* Sticky bottom bar */
+.sticky-bottom {
+  position: sticky;
+  bottom: 0;
+  width: 100%;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+/* Holographic border for ticket */
+.holographic-border {
+  position: relative;
+  background: white;
+  padding: 2px;
+  border-radius: 2rem;
+  background-image: linear-gradient(45deg, #135bec, #f59e0b, #8b5cf6, #135bec);
+  background-size: 400% 400%;
+  box-shadow: 0 10px 30px -10px rgba(19, 91, 236, 0.2);
+}
+
+/* Ticket cut effect */
+.ticket-cut {
+  position: relative;
+}
+.ticket-cut::before,
+.ticket-cut::after {
+  content: "";
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: #f6f6f8;
+  border-radius: 50%;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+}
+.ticket-cut::before { left: -11px; }
+.ticket-cut::after { right: -11px; }
+
+/* QR gradient background */
+.qr-gradient {
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+}
+
+/* Payment option selected state */
+.payment-option:has(input:checked) {
+  border-color: #135bec;
+  background-color: rgba(19, 91, 236, 0.04);
+}
+
+/* ===== Scroll Reveal Animations ===== */
+
+/* Base reveal class - elements start hidden */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+/* Reveal from left */
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-40px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+/* Reveal from right */
+.reveal-right {
+  opacity: 0;
+  transform: translateX(40px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+/* Active state - when element enters viewport */
+.reveal.active,
+.reveal-left.active,
+.reveal-right.active {
+  opacity: 1;
+  transform: translate(0);
+}
+
+/* Stagger delays for sequential animations */
+.stagger-1 { transition-delay: 0.1s; }
+.stagger-2 { transition-delay: 0.2s; }
+.stagger-3 { transition-delay: 0.3s; }
+.stagger-4 { transition-delay: 0.4s; }
+.stagger-5 { transition-delay: 0.5s; }
+.stagger-6 { transition-delay: 0.6s; }
